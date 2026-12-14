@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background:
+            radial-gradient(circle at 50% 42%, rgba(22, 163, 74, 0.14) 0%, #090d0b 65%),
+            radial-gradient(circle at 50% 88%, rgba(255, 90, 31, 0.14) 0%, transparent 45%);
+          font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .bg-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+          background-size: 56px 56px;
+        }
+        .top-label {
+          position: absolute;
+          top: 96px;
+          left: 72px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          font-size: 26px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          color: #a1a1aa;
+          text-transform: uppercase;
+        }
+        .top-dot {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: #22c55e;
+        }
+        .progress-bars {
+          position: absolute;
+          top: 102px;
+          right: 72px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .p-bar {
+          width: 38px;
+          height: 7px;
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.2);
+        }
+        .p-bar.done {
+          background: #22c55e;
+        }
+        .p-bar.active {
+          background: #ff5a36;
+        }
+        .browser-win {
+          position: absolute;
+          top: 560px;
+          left: 68px;
+          right: 68px;
+          background: #111315;
+          border-radius: 34px;
+          border: 2px solid rgba(255, 255, 255, 0.1);
+          box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65);
+          overflow: hidden;
+        }
+        .browser-bar {
+          padding: 24px 32px;
+          background: #181a1d;
+          border-bottom: 1.5px solid rgba(255, 255, 255, 0.07);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .dots {
+          display: flex;
+          gap: 12px;
+        }
+        .dot {
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+        }
+        .url-pill {
+          padding: 8px 34px;
+          border-radius: 12px;
+          background: #25282c;
+          color: #cbd5e1;
+          font-size: 24px;
+          font-weight: 600;
+        }
+        .browser-body {
+          padding: 48px 46px 56px;
+        }
+        .cr-nav {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .cr-brand {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+        }
+        .cr-logo {
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          background: #ff5a1f;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .cr-name {
+          font-size: 40px;
+          font-weight: 900;
+          color: #ffffff;
+        }
+        .cr-kicker {
+          margin-top: 48px;
+          font-family: Consolas, "Courier New", monospace;
+          font-size: 24px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          color: #22c55e;
+        }
+        .cr-headline {
+          margin-top: 22px;
+          font-size: 52px;
+          line-height: 1.16;
+          font-weight: 900;
+          color: #ffffff;
+          letter-spacing: -0.025em;
+        }
+        .cr-sub {
+          margin-top: 24px;
+          font-size: 29px;
+          color: #94a3b8;
+        }
+        .cr-cta {
+          margin-top: 38px;
+          display: inline-block;
+          padding: 20px 38px;
+          border-radius: 16px;
+          background: #ffffff;
+          color: #0f172a;
+          font-size: 28px;
+          font-weight: 800;
+        }
+      </style>
+      <div id="root" data-composition-id="scene7-coderabbit-intro" data-width="1080" data-height="1920" data-duration="1.90">
+        <div class="bg-grid" data-layout-ignore="true"></div>
+        <div class="top-label">
+          <span class="top-dot"></span>
+          <span>PLUGIN 04 / 04 · CODERABBIT</span>
+        </div>
+        <div class="progress-bars">
+          <div class="p-bar done"></div>
+          <div class="p-bar done"></div>
+          <div class="p-bar done"></div>
+          <div class="p-bar active"></div>
+        </div>
+
+        <div id="browser-win" class="browser-win">
+          <div class="browser-bar">
+            <div class="dots">
+              <div class="dot" style="background:#ef4444"></div>
+              <div class="dot" style="background:#f59e0b"></div>
+              <div class="dot" style="background:#22c55e"></div>
+            </div>
+            <div class="url-pill">coderabbit.ai</div>
+            <div style="width:60px"></div>
+          </div>
+          <div class="browser-body">
+            <div class="cr-nav">
+              <div class="cr-brand">
+                <div class="cr-logo">
+                  <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+                    <path d="M22 14C20 14 19 23 23 29C19 33 19 42 25 47C30 51 39 51 44 46C49 41 48 33 43 29C47 22 44 13 40 15C38 16 36 22 35 26C33 25 30 25 28 26C27 21 25 14 22 14Z" fill="#141412"/>
+                    <circle cx="38" cy="35" r="2.4" fill="#ff5a1f"/>
+                  </svg>
+                </div>
+                <span class="cr-name">CodeRabbit</span>
+              </div>
+              <svg width="38" height="38" viewBox="0 0 24 24" stroke="#cbd5e1" stroke-width="2.2">
+                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+              </svg>
+            </div>
+            <div class="cr-kicker">AGENTIC CHANGE MANAGEMENT</div>
+            <div class="cr-headline">The fastest path from idea to done, without sacrificing security</div>
+            <div class="cr-sub">Trust everything you ship with CodeRabbit</div>
+            <div class="cr-cta">Try it for free →</div>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo(
+            "#browser-win",
+            { y: 48, scale: 0.94, opacity: 0 },
+            { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" },
+            0
+          );
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene7-coderabbit-intro"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

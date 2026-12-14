@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background:
+            radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.9) 0%, rgba(250, 249, 244, 0.6) 65%, #f5f3ea 100%);
+          font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .bg-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(to right, rgba(20, 20, 18, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(20, 20, 18, 0.045) 1px, transparent 1px);
+          background-size: 56px 56px;
+        }
+        .top-label {
+          position: absolute;
+          top: 96px;
+          left: 72px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          font-size: 26px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          color: #5c5b55;
+          text-transform: uppercase;
+        }
+        .top-dot {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: #ff5a36;
+          flex-shrink: 0;
+        }
+        .center-stage {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 0 72px;
+        }
+        .ag-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 24px;
+          padding: 28px 54px;
+          border-radius: 999px;
+          background: #ffffff;
+          border: 2px solid rgba(20, 20, 18, 0.07);
+          box-shadow:
+            0 24px 56px rgba(20, 20, 18, 0.1),
+            0 4px 12px rgba(20, 20, 18, 0.05);
+        }
+        .ag-title {
+          font-size: 64px;
+          font-weight: 800;
+          letter-spacing: -0.025em;
+          color: #141412;
+          white-space: nowrap;
+        }
+        .ag-badge-30 {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 6px 20px;
+          border-radius: 999px;
+          background: #ff5a36;
+          color: #ffffff;
+          font-size: 44px;
+          font-weight: 900;
+          letter-spacing: -0.01em;
+          box-shadow: 0 6px 18px rgba(255, 90, 54, 0.35);
+        }
+        .pct-chip {
+          margin-top: 38px;
+          padding: 14px 32px;
+          border-radius: 999px;
+          background: rgba(255, 90, 54, 0.1);
+          border: 2px solid rgba(255, 90, 54, 0.28);
+          color: #d93f1e;
+          font-size: 30px;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+        }
+        .plugins-tray {
+          margin-top: 44px;
+          padding: 22px 26px;
+          border-radius: 36px;
+          background: #ffffff;
+          border: 2px solid rgba(20, 20, 18, 0.07);
+          box-shadow: 0 22px 48px rgba(20, 20, 18, 0.09);
+          display: flex;
+          align-items: center;
+          gap: 22px;
+        }
+        .p-icon {
+          width: 118px;
+          height: 118px;
+          border-radius: 26px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 900;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        .p-gsd {
+          background: #0a1426;
+          color: #38bdf8;
+          font-size: 36px;
+          letter-spacing: 0.02em;
+        }
+        .p-roo {
+          background: #d9ec3a;
+          color: #141412;
+          font-size: 62px;
+        }
+        .p-ralph {
+          background: #141418;
+          color: #ffffff;
+        }
+        .p-cr {
+          background: #ff5a1f;
+          color: #141412;
+        }
+      </style>
+      <div id="root" data-composition-id="scene1-intro" data-width="1080" data-height="1920" data-duration="10.60">
+        <div class="bg-grid" data-layout-ignore="true"></div>
+        <div id="s1-top-label" class="top-label">
+          <span class="top-dot"></span>
+          <span>ANTIGRAVITY 30 · DEFAULT</span>
+        </div>
+
+        <div class="center-stage">
+          <div id="ag-pill" class="ag-pill">
+            <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+              <path d="M32 8L54 54H42.5L32 31.5L21.5 54H10L32 8Z" fill="url(#agGrad)"/>
+              <path d="M22 44C26 39 38 39 42 44" stroke="#141412" stroke-width="4.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="agGrad" x1="10" y1="8" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#2563eb"/>
+                  <stop offset="0.5" stop-color="#141412"/>
+                  <stop offset="1" stop-color="#ff5a36"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="ag-title">Antigravity</span>
+            <span class="ag-badge-30">30</span>
+          </div>
+
+          <div id="pct-chip" class="pct-chip">Using 10% on default</div>
+
+          <div id="plugins-tray" class="plugins-tray">
+            <div class="p-icon p-gsd">GSD</div>
+            <div class="p-icon p-roo">R</div>
+            <div class="p-icon p-ralph">
+              <svg width="72" height="72" viewBox="0 0 64 64" fill="none">
+                <path d="M50 32A18 18 0 1 1 32 14" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M28 8L36 14L28 20" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="21" y="25" width="22" height="14" rx="7" fill="#ffffff"/>
+                <circle cx="28" cy="32" r="2.5" fill="#141418"/>
+                <circle cx="36" cy="32" r="2.5" fill="#141418"/>
+              </svg>
+            </div>
+            <div class="p-icon p-cr">
+              <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+                <path d="M22 14C20 14 19 23 23 29C19 33 19 42 25 47C30 51 39 51 44 46C49 41 48 33 43 29C47 22 44 13 40 15C38 16 36 22 35 26C33 25 30 25 28 26C27 21 25 14 22 14Z" fill="#141412"/>
+                <circle cx="38" cy="35" r="2.4" fill="#ff5a1f"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+
+          tl.fromTo(
+            "#ag-pill",
+            { scale: 0.88, y: 18, opacity: 0.9 },
+            { scale: 1, y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.6)" },
+            0
+          );
+
+          tl.fromTo(
+            "#pct-chip",
+            { y: 20, scale: 0.9, opacity: 0 },
+            { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "power3.out" },
+            1.65
+          );
+
+          // At 5.55s ("Add these 4 free AI coding plugins..."), slide out 10% chip and pop the 4-plugin tray
+          tl.to(
+            "#pct-chip",
+            { y: -12, opacity: 0, duration: 0.28, ease: "power2.in" },
+            5.45
+          );
+
+          tl.fromTo(
+            "#ag-pill",
+            { y: 0 },
+            { y: -42, duration: 0.5, ease: "power3.out", immediateRender: false },
+            5.55
+          );
+
+          tl.fromTo(
+            "#plugins-tray",
+            { y: 40, scale: 0.88, opacity: 0 },
+            { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.7)" },
+            5.75
+          );
+
+          tl.fromTo(
+            ".p-icon",
+            { scale: 0.7, y: 14, opacity: 0 },
+            { scale: 1, y: 0, opacity: 1, duration: 0.36, stagger: 0.12, ease: "back.out(1.8)" },
+            6.05
+          );
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene1-intro"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

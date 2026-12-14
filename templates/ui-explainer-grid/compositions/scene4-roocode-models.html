@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #faf9f4;
+          font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .bg-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(to right, rgba(20, 20, 18, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(20, 20, 18, 0.045) 1px, transparent 1px);
+          background-size: 56px 56px;
+        }
+        .top-label {
+          position: absolute;
+          top: 96px;
+          left: 72px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          font-size: 26px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          color: #5c5b55;
+          text-transform: uppercase;
+        }
+        .top-dot {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: #0284c7;
+        }
+        .progress-bars {
+          position: absolute;
+          top: 102px;
+          right: 72px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .p-bar {
+          width: 38px;
+          height: 7px;
+          border-radius: 999px;
+          background: #d6d5ce;
+        }
+        .p-bar.done {
+          background: #16a34a;
+        }
+        .p-bar.active {
+          background: #ff5a36;
+        }
+        .models-row {
+          position: absolute;
+          top: 660px;
+          left: 72px;
+          right: 72px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+        }
+        .model-tile {
+          flex: 1;
+          height: 215px;
+          background: #ffffff;
+          border-radius: 30px;
+          border: 2px solid rgba(20, 20, 18, 0.07);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          box-shadow: 0 18px 40px rgba(20, 20, 18, 0.08);
+        }
+        .model-tile.active {
+          border: 5px solid #16a34a;
+          box-shadow: 0 22px 48px rgba(22, 163, 74, 0.18);
+        }
+        .model-name {
+          font-size: 26px;
+          font-weight: 700;
+          color: #1e293b;
+        }
+        .status-card {
+          position: absolute;
+          top: 930px;
+          left: 72px;
+          right: 72px;
+          background: #ffffff;
+          border-radius: 34px;
+          border: 2px solid rgba(20, 20, 18, 0.07);
+          padding: 40px 44px;
+          box-shadow: 0 24px 56px rgba(20, 20, 18, 0.1);
+        }
+        .status-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .kicker {
+          font-size: 22px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          color: #64748b;
+          text-transform: uppercase;
+        }
+        .active-name {
+          margin-top: 8px;
+          font-size: 46px;
+          font-weight: 900;
+          color: #0f172a;
+        }
+        .draining-pill {
+          padding: 12px 26px;
+          border-radius: 999px;
+          background: #fffbeb;
+          border: 2px solid #fde68a;
+          color: #d97706;
+          font-size: 28px;
+          font-weight: 800;
+        }
+        .quota-row {
+          margin-top: 34px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 24px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: #64748b;
+        }
+        .quota-pct {
+          color: #ea580c;
+          font-weight: 900;
+        }
+        .bar-track {
+          margin-top: 16px;
+          width: 100%;
+          height: 28px;
+          border-radius: 999px;
+          background: #e2e8f0;
+          overflow: hidden;
+        }
+        .bar-fill {
+          width: 78%;
+          height: 100%;
+          border-radius: 999px;
+          background: repeating-linear-gradient(
+            -45deg,
+            #f97316,
+            #f97316 14px,
+            #fb923c 14px,
+            #fb923c 28px
+          );
+          transform-origin: left center;
+        }
+      </style>
+      <div id="root" data-composition-id="scene4-roocode-models" data-width="1080" data-height="1920" data-duration="2.00">
+        <div class="bg-grid" data-layout-ignore="true"></div>
+        <div class="top-label">
+          <span class="top-dot"></span>
+          <span>MULTIPLE MODELS</span>
+        </div>
+        <div class="progress-bars">
+          <div class="p-bar done"></div>
+          <div class="p-bar active"></div>
+          <div class="p-bar"></div>
+          <div class="p-bar"></div>
+        </div>
+
+        <div class="models-row">
+          <div id="m-claude" class="model-tile active">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <path d="M32 10V54M10 32H54M16 16L48 48M48 16L16 48" stroke="#ea580c" stroke-width="5.5" stroke-linecap="round"/>
+            </svg>
+            <span class="model-name">Claude</span>
+          </div>
+          <div id="m-gemini" class="model-tile">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <path d="M32 10C34 24 40 30 54 32C40 34 34 40 32 54C30 40 24 34 10 32C24 30 30 24 32 10Z" fill="#2563eb"/>
+            </svg>
+            <span class="model-name">Gemini</span>
+          </div>
+          <div id="m-openai" class="model-tile">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#0f172a" stroke-width="3.8">
+              <circle cx="32" cy="32" r="14"/>
+              <circle cx="32" cy="21" r="8"/>
+              <circle cx="42" cy="37" r="8"/>
+              <circle cx="22" cy="37" r="8"/>
+            </svg>
+            <span class="model-name">OpenAI</span>
+          </div>
+          <div id="m-deepseek" class="model-tile">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <path d="M14 34C14 24 23 18 33 18C43 18 50 24 50 32C50 40 42 46 31 46C22 46 14 41 14 34Z" fill="#2563eb"/>
+              <circle cx="39" cy="28" r="2.8" fill="#ffffff"/>
+            </svg>
+            <span class="model-name">DeepSeek</span>
+          </div>
+        </div>
+
+        <div id="status-card" class="status-card">
+          <div class="status-top">
+            <div>
+              <div class="kicker">ACTIVE MODEL</div>
+              <div class="active-name">Model 1 · Claude</div>
+            </div>
+            <div class="draining-pill">▼ Draining</div>
+          </div>
+          <div class="quota-row">
+            <span>QUOTA</span>
+            <span id="quota-pct" class="quota-pct">76%</span>
+          </div>
+          <div class="bar-track">
+            <div id="bar-fill" class="bar-fill"></div>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo(
+            ".model-tile",
+            { y: 24, scale: 0.9, opacity: 0 },
+            { y: 0, scale: 1, opacity: 1, duration: 0.35, stagger: 0.06, ease: "back.out(1.7)" },
+            0
+          );
+          tl.fromTo(
+            "#status-card",
+            { y: 32, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+            0.12
+          );
+          tl.fromTo(
+            "#bar-fill",
+            { scaleX: 1 },
+            { scaleX: 0.14, duration: 1.5, ease: "power2.inOut" },
+            0.35
+          );
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene4-roocode-models"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

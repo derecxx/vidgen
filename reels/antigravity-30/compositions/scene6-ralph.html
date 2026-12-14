@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background:
+            radial-gradient(circle at 50% 50%, rgba(255, 237, 233, 0.72) 0%, #faf8f4 65%);
+          font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .bg-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(to right, rgba(20, 20, 18, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(20, 20, 18, 0.045) 1px, transparent 1px);
+          background-size: 56px 56px;
+        }
+        .top-label {
+          position: absolute;
+          top: 96px;
+          left: 72px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          font-size: 26px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          color: #5c5b55;
+          text-transform: uppercase;
+        }
+        .top-dot {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: #ff5a36;
+        }
+        .progress-bars {
+          position: absolute;
+          top: 102px;
+          right: 72px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .p-bar {
+          width: 38px;
+          height: 7px;
+          border-radius: 999px;
+          background: #d6d5ce;
+        }
+        .p-bar.done {
+          background: #16a34a;
+        }
+        .p-bar.active {
+          background: #ff5a36;
+        }
+        .title {
+          position: absolute;
+          top: 256px;
+          left: 72px;
+          right: 72px;
+          text-align: center;
+          font-size: 74px;
+          font-weight: 900;
+          color: #141412;
+          letter-spacing: -0.025em;
+        }
+        .orbit-stage {
+          position: absolute;
+          left: 50%;
+          top: 960px;
+          width: 560px;
+          height: 560px;
+          margin-left: -280px;
+          margin-top: -280px;
+        }
+        .orbit-ring {
+          position: absolute;
+          inset: 0;
+        }
+        .goal-circle {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 260px;
+          height: 260px;
+          margin-left: -130px;
+          margin-top: -130px;
+          border-radius: 50%;
+          background: #ffffff;
+          box-shadow: 0 22px 54px rgba(20, 20, 18, 0.1);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 14px;
+        }
+        .goal-label {
+          font-size: 38px;
+          font-weight: 900;
+          color: #141412;
+        }
+        .robot-arm {
+          position: absolute;
+          inset: 0;
+        }
+        .robot-badge {
+          position: absolute;
+          left: 50%;
+          top: -42px;
+          width: 96px;
+          height: 96px;
+          margin-left: -48px;
+          border-radius: 50%;
+          background: #141418;
+          box-shadow: 0 16px 32px rgba(20, 20, 24, 0.3);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .crash-pill {
+          position: absolute;
+          left: 112px;
+          top: 560px;
+          padding: 16px 34px;
+          border-radius: 999px;
+          background: #fff5f5;
+          border: 2px solid #fecaca;
+          color: #dc2626;
+          font-size: 34px;
+          font-weight: 800;
+          box-shadow: 0 16px 34px rgba(220, 38, 38, 0.16);
+        }
+        .run-pill {
+          position: absolute;
+          left: 50%;
+          top: 1320px;
+          margin-left: -135px;
+          width: 270px;
+          padding: 16px 30px;
+          border-radius: 999px;
+          background: #141418;
+          color: #ffffff;
+          font-size: 28px;
+          font-weight: 800;
+          letter-spacing: 0.08em;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 14px;
+          box-shadow: 0 18px 36px rgba(20, 20, 24, 0.25);
+        }
+        .run-dot {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: #22c55e;
+        }
+      </style>
+      <div id="root" data-composition-id="scene6-ralph" data-width="1080" data-height="1920" data-duration="6.15">
+        <div class="bg-grid" data-layout-ignore="true"></div>
+        <div class="top-label">
+          <span class="top-dot"></span>
+          <span>RALPH LOOP</span>
+        </div>
+        <div class="progress-bars">
+          <div class="p-bar done"></div>
+          <div class="p-bar done"></div>
+          <div class="p-bar active"></div>
+          <div class="p-bar"></div>
+        </div>
+
+        <div id="ralph-title" class="title">Ralph Loop</div>
+
+        <div id="crash-pill" class="crash-pill">⚠ Crash</div>
+
+        <div class="orbit-stage">
+          <svg class="orbit-ring" viewBox="0 0 560 560" fill="none">
+            <circle cx="280" cy="280" r="245" stroke="#d1d5db" stroke-width="14" opacity="0.55"/>
+            <circle cx="280" cy="280" r="245" stroke="#22c55e" stroke-width="8" stroke-dasharray="18 22" stroke-linecap="round"/>
+          </svg>
+          <div class="goal-circle">
+            <svg width="86" height="86" viewBox="0 0 86 86" fill="none">
+              <circle cx="43" cy="43" r="34" stroke="#ff5a36" stroke-width="6"/>
+              <circle cx="43" cy="43" r="20" stroke="#ff5a36" stroke-width="6"/>
+              <circle cx="43" cy="43" r="8" fill="#ff5a36"/>
+            </svg>
+            <span class="goal-label">Goal</span>
+          </div>
+          <div id="robot-arm" class="robot-arm">
+            <div id="robot-badge" class="robot-badge">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <line x1="32" y1="8" x2="32" y2="18" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="32" cy="8" r="4" fill="#22c55e"/>
+                <rect x="14" y="18" width="36" height="26" rx="13" fill="#ffffff"/>
+                <circle cx="25" cy="31" r="4" fill="#141418"/>
+                <circle cx="39" cy="31" r="4" fill="#141418"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div id="run-pill" class="run-pill">
+          <span class="run-dot"></span>
+          <span>RUN #7</span>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+
+          tl.fromTo(
+            "#ralph-title",
+            { y: 20, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+            0
+          );
+
+          // Continuous orbit across the 6.15s scene
+          tl.fromTo(
+            "#robot-arm",
+            { rotation: 40 },
+            { rotation: 540, duration: 6.15, ease: "none" },
+            0
+          );
+          tl.fromTo(
+            "#robot-badge",
+            { rotation: -40 },
+            { rotation: -540, duration: 6.15, ease: "none" },
+            0
+          );
+
+          // Crash pill pops & shakes right at "Crash, reboot" (~1.84s local)
+          tl.fromTo(
+            "#crash-pill",
+            { scale: 0.7, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" },
+            1.75
+          );
+          tl.to("#crash-pill", { x: -10, duration: 0.06, yoyo: true, repeat: 5 }, 2.1);
+
+          tl.fromTo(
+            "#run-pill",
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.6)" },
+            0.25
+          );
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene6-ralph"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

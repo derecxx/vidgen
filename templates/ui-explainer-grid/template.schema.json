@@ -1,0 +1,73 @@
+{
+  "templateId": "ui-explainer-grid",
+  "version": "1.0.0",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30, "duration": 44 },
+  "theme": {
+    "lightBg": "#faf9f4",
+    "darkBg": "#090d0b",
+    "accent": "#ff5a36",
+    "success": "#16a34a",
+    "captionBg": "rgba(22, 22, 25, 0.95)",
+    "captionHighlight": "#ff805e"
+  },
+  "slots": {
+    "scene1-intro": {
+      "start": 0,
+      "duration": 10.6,
+      "fields": ["topLabel", "brandTitle", "brandBadge", "hookChip", "fourToolIcons"]
+    },
+    "scene2-gsd": {
+      "start": 10.6,
+      "duration": 9.7,
+      "archetype": "3-step-workflow-cards",
+      "fields": ["topLabel", "title", "subtitle", "step1", "step2", "step3"]
+    },
+    "scene3-roocode-repo": {
+      "start": 20.3,
+      "duration": 1.85,
+      "archetype": "github-repo-card",
+      "fields": ["topLabel", "heading", "repoName", "badge", "about", "url", "stars", "forks", "license"]
+    },
+    "scene4-roocode-models": {
+      "start": 22.15,
+      "duration": 2.0,
+      "archetype": "multi-tile-quota-meter",
+      "fields": ["topLabel", "tiles[4]", "activeModel", "statusPill", "quotaLabel", "quotaPct"]
+    },
+    "scene5-continuous": {
+      "start": 24.15,
+      "duration": 2.2,
+      "archetype": "dark-code-scroll-overlay",
+      "fields": ["topLabel", "underlayTitle", "codeLines", "centerPill"]
+    },
+    "scene6-ralph": {
+      "start": 26.35,
+      "duration": 6.15,
+      "archetype": "orbital-loop-with-alert",
+      "fields": ["topLabel", "title", "alertPill", "centerGoal", "runBadge"]
+    },
+    "scene7-coderabbit-intro": {
+      "start": 32.5,
+      "duration": 1.9,
+      "archetype": "dark-browser-hero",
+      "fields": ["topLabel", "domain", "brandName", "kicker", "headline", "subtext", "ctaButton"]
+    },
+    "scene8-coderabbit-review": {
+      "start": 34.4,
+      "duration": 5.85,
+      "archetype": "dark-code-review-diff",
+      "fields": ["topLabel", "leftBadge", "rightBadge", "filename", "codeLines", "bugLine", "reviewLine", "reviewCard"]
+    },
+    "scene9-cta": {
+      "start": 40.25,
+      "duration": 3.75,
+      "archetype": "comment-keyword-cta",
+      "fields": ["topLabel", "linksPill", "fourToolIcons", "typedKeyword"]
+    },
+    "captions-layer": {
+      "start": 0,
+      "duration": 44,
+      "fields": ["cues[] with {id, s, e, htmlWithHighlight}"]
+    }
+  }
+}

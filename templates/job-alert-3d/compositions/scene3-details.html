@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          font-family: Outfit, Inter, sans-serif;
+        }
+        .s3-wrap {
+          position: absolute;
+          top: 350px;
+          left: 84px;
+          right: 84px;
+        }
+        .details-card {
+          background: #ffffff;
+          border-radius: 32px;
+          border-top: 12px solid #f97316;
+          border-left: 2px solid rgba(249, 115, 22, 0.2);
+          border-right: 2px solid rgba(249, 115, 22, 0.2);
+          border-bottom: 2px solid rgba(249, 115, 22, 0.2);
+          box-shadow: 0 24px 56px rgba(15, 37, 75, 0.14);
+          padding: 26px 34px 28px;
+          overflow: hidden;
+        }
+        .card-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding-bottom: 14px;
+          border-bottom: 2px solid #f1f5f9;
+        }
+        .card-title {
+          font-size: 34px;
+          font-weight: 900;
+          letter-spacing: 0.04em;
+          color: #0f254b;
+          text-transform: uppercase;
+        }
+        .card-company-badge {
+          padding: 7px 20px;
+          border-radius: 999px;
+          background: #fff7ed;
+          color: #ea580c;
+          font-size: 22px;
+          font-weight: 800;
+          letter-spacing: 0.06em;
+        }
+        .rows-list {
+          margin-top: 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .detail-row {
+          display: flex;
+          align-items: flex-start;
+          gap: 18px;
+          padding: 11px 16px;
+          border-radius: 18px;
+          background: #f8fafc;
+        }
+        .check-dot {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: #f97316;
+          color: #ffffff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          margin-top: 3px;
+          box-shadow: 0 6px 14px rgba(249, 115, 22, 0.28);
+        }
+        .row-text {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+        .row-label {
+          font-size: 20px;
+          font-weight: 800;
+          letter-spacing: 0.08em;
+          color: #ea580c;
+          text-transform: uppercase;
+        }
+        .row-val {
+          font-family: Inter, Outfit, sans-serif;
+          font-size: 29px;
+          font-weight: 700;
+          color: #0f254b;
+          line-height: 1.22;
+        }
+        .row-val-green {
+          color: #15803d;
+          font-weight: 800;
+        }
+        .req-sublist {
+          font-family: Inter, Outfit, sans-serif;
+          font-size: 24px;
+          font-weight: 600;
+          color: #1e293b;
+          line-height: 1.32;
+        }
+      </style>
+      <div data-hf-id="hf-pfs5" id="root" data-composition-id="scene3-details" data-width="1080" data-height="1920" data-duration="4.15">
+        <div data-hf-id="hf-f48b" class="s3-wrap">
+          <div data-hf-id="hf-nejo" id="s3-card" class="details-card">
+            <div data-hf-id="hf-89q4" class="card-header">
+              <span data-hf-id="hf-2ujk" class="card-title">KEY JOB DETAILS</span>
+              <span data-hf-id="hf-n5fn" class="card-company-badge">JUSPAY</span>
+            </div>
+            <div data-hf-id="hf-yj0w" class="rows-list">
+              <div data-hf-id="hf-0s7d" id="s3-row-1" class="detail-row">
+                <div data-hf-id="hf-o1qm" class="check-dot">
+                  <svg data-hf-id="hf-xc06" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path data-hf-id="hf-tsh9" d="M5 13L9.5 17.5L19 7" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div data-hf-id="hf-1s2k" class="row-text">
+                  <span data-hf-id="hf-z41r" class="row-label">JOB TITLE</span>
+                  <span data-hf-id="hf-26q3" class="row-val">SDE Intern</span>
+                </div>
+              </div>
+
+              <div data-hf-id="hf-4qbe" id="s3-row-2" class="detail-row">
+                <div data-hf-id="hf-iuoi" class="check-dot">
+                  <svg data-hf-id="hf-o9ai" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path data-hf-id="hf-iujl" d="M5 13L9.5 17.5L19 7" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div data-hf-id="hf-9duc" class="row-text">
+                  <span data-hf-id="hf-ted4" class="row-label">ELIGIBILITY (BATCH)</span>
+                  <span data-hf-id="hf-rnkv" class="row-val">2027 / 2028</span>
+                </div>
+              </div>
+
+              <div data-hf-id="hf-8off" id="s3-row-3" class="detail-row">
+                <div data-hf-id="hf-j8zj" class="check-dot">
+                  <svg data-hf-id="hf-onlj" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path data-hf-id="hf-k1go" d="M5 13L9.5 17.5L19 7" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div data-hf-id="hf-86x9" class="row-text">
+                  <span data-hf-id="hf-t9fd" class="row-label">STIPEND</span>
+                  <span data-hf-id="hf-dx91" class="row-val row-val-green">₹60,000 / month</span>
+                </div>
+              </div>
+
+              <div data-hf-id="hf-l6xw" id="s3-row-4" class="detail-row">
+                <div data-hf-id="hf-jnak" class="check-dot">
+                  <svg data-hf-id="hf-p1wk" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path data-hf-id="hf-jn5n" d="M5 13L9.5 17.5L19 7" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div data-hf-id="hf-8l8a" class="row-text">
+                  <span data-hf-id="hf-oy2h" class="row-label">LOCATION</span>
+                  <span data-hf-id="hf-6hhu" class="row-val">Bangalore</span>
+                </div>
+              </div>
+
+              <div data-hf-id="hf-o67h" id="s3-row-5" class="detail-row">
+                <div data-hf-id="hf-k1ll" class="check-dot">
+                  <svg data-hf-id="hf-pg7l" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path data-hf-id="hf-hnmi" d="M5 13L9.5 17.5L19 7" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div data-hf-id="hf-akrf" class="row-text">
+                  <span data-hf-id="hf-fers" class="row-label">IMPORTANT REQUIREMENTS</span>
+                  <span data-hf-id="hf-o0sc" class="req-sublist">• Strong backend development &amp; DSA</span>
+                  <span data-hf-id="hf-ku8r" class="req-sublist">• Scalable &amp; reliable backend systems</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+
+          tl.fromTo(
+            "#s3-card",
+            { scaleY: 0.78, y: 36, opacity: 0, transformOrigin: "50% 0%" },
+            { scaleY: 1, y: 0, opacity: 1, duration: 0.45, ease: "power4.out" },
+            0.05,
+          );
+
+          const rows = ["#s3-row-1", "#s3-row-2", "#s3-row-3", "#s3-row-4", "#s3-row-5"];
+          rows.forEach((sel, idx) => {
+            tl.fromTo(
+              sel,
+              { x: -72, opacity: 0 },
+              { x: 0, opacity: 1, duration: 0.34, ease: "power3.out" },
+              0.32 + idx * 0.24,
+            );
+          });
+
+          tl.fromTo(
+            "#s3-card",
+            { y: 0, opacity: 1, scale: 1 },
+            { y: -40, opacity: 0, scale: 0.96, duration: 0.3, ease: "power3.in", immediateRender: false },
+            3.76,
+          );
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene3-details"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

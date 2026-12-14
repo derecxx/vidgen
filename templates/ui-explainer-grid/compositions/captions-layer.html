@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .cap-stage {
+          position: absolute;
+          left: 84px;
+          right: 84px;
+          bottom: 248px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+        .cap-pill {
+          position: absolute;
+          padding: 20px 38px;
+          border-radius: 26px;
+          background: rgba(22, 22, 25, 0.95);
+          box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+          color: #ffffff;
+          font-size: 40px;
+          line-height: 1.32;
+          font-weight: 800;
+          text-align: center;
+          max-width: 900px;
+          opacity: 0;
+        }
+        .hl {
+          color: #ff805e;
+        }
+      </style>
+      <div id="root" data-composition-id="captions-layer" data-width="1080" data-height="1920" data-duration="44">
+        <div class="cap-stage">
+          <div id="cap-1" class="cap-pill">Most developers are only using <span class="hl">10%</span></div>
+          <div id="cap-2" class="cap-pill">of Google <span class="hl">Antigravity 30</span> on default settings.</div>
+          <div id="cap-3" class="cap-pill">Add these <span class="hl">4 free</span> AI coding plugins</div>
+          <div id="cap-4" class="cap-pill">to turn it into an <span class="hl">autonomous</span> dev team.</div>
+
+          <div id="cap-5" class="cap-pill">First is <span class="hl">Get Shit Done.</span></div>
+          <div id="cap-6" class="cap-pill">It breaks big features into <span class="hl">phases</span></div>
+          <div id="cap-7" class="cap-pill">and stops <span class="hl">context rot</span> automatically.</div>
+          <div id="cap-8" class="cap-pill">It plans, executes, <span class="hl">verifies,</span></div>
+
+          <div id="cap-9" class="cap-pill">Second <span class="hl">is</span> Roo Code.</div>
+          <div id="cap-10" class="cap-pill">When one <span class="hl">model</span> runs out of quota,</div>
+          <div id="cap-11" class="cap-pill">it <span class="hl">auto-switches</span> so work never stops.</div>
+
+          <div id="cap-12" class="cap-pill">Third is <span class="hl">Ralph Loop.</span></div>
+          <div id="cap-13" class="cap-pill"><span class="hl">Crash,</span> reboot, whatever happens,</div>
+          <div id="cap-14" class="cap-pill">it <span class="hl">never quits</span> until the goal is done.</div>
+
+          <div id="cap-15" class="cap-pill">Fourth is <span class="hl">CodeRabbit.</span></div>
+          <div id="cap-16" class="cap-pill">Real-time AI <span class="hl">code review,</span></div>
+          <div id="cap-17" class="cap-pill">catching bugs and <span class="hl">security</span> issues</div>
+          <div id="cap-18" class="cap-pill">before you even <span class="hl">commit.</span></div>
+
+          <div id="cap-19" class="cap-pill"><span class="hl">Comment</span> 'SETUP' and I'll DM them to you.</div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const cues = [
+            { id: "#cap-1", s: 0.00, e: 2.50 },
+            { id: "#cap-2", s: 2.52, e: 5.30 },
+            { id: "#cap-3", s: 5.65, e: 8.15 },
+            { id: "#cap-4", s: 8.18, e: 10.50 },
+            { id: "#cap-5", s: 10.85, e: 12.26 },
+            { id: "#cap-6", s: 12.28, e: 14.55 },
+            { id: "#cap-7", s: 14.58, e: 17.25 },
+            { id: "#cap-8", s: 17.60, e: 20.15 },
+            { id: "#cap-9", s: 20.50, e: 22.05 },
+            { id: "#cap-10", s: 22.20, e: 23.75 },
+            { id: "#cap-11", s: 23.78, e: 26.20 },
+            { id: "#cap-12", s: 26.50, e: 27.95 },
+            { id: "#cap-13", s: 28.10, e: 30.05 },
+            { id: "#cap-14", s: 30.08, e: 32.35 },
+            { id: "#cap-15", s: 32.65, e: 34.25 },
+            { id: "#cap-16", s: 34.45, e: 35.75 },
+            { id: "#cap-17", s: 35.78, e: 38.20 },
+            { id: "#cap-18", s: 38.22, e: 40.15 },
+            { id: "#cap-19", s: 40.30, e: 43.80 },
+          ];
+
+          cues.forEach((c) => {
+            tl.fromTo(
+              c.id,
+              { y: 14, scale: 0.94, opacity: 0 },
+              { y: 0, scale: 1, opacity: 1, duration: 0.12, ease: "back.out(1.6)", immediateRender: false },
+              c.s
+            );
+            tl.to(
+              c.id,
+              { y: -8, opacity: 0, duration: 0.05, ease: "power2.in", immediateRender: false },
+              Math.max(c.s + 0.15, c.e - 0.05)
+            );
+          });
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["captions-layer"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

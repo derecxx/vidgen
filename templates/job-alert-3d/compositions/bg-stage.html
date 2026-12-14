@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background:
+            radial-gradient(circle at 50% 10%, rgba(254, 243, 199, 0.95) 0%, rgba(254, 249, 224, 0.45) 38%, rgba(220, 244, 233, 0) 70%),
+            linear-gradient(180deg, #fff8dc 0%, #e4f6ec 36%, #cff0df 100%);
+        }
+        .bg-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(to right, rgba(15, 37, 75, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(15, 37, 75, 0.045) 1px, transparent 1px);
+          background-size: 48px 48px;
+        }
+        .bg-glow-center {
+          position: absolute;
+          left: 50%;
+          top: 54%;
+          width: 760px;
+          height: 760px;
+          margin-left: -380px;
+          margin-top: -380px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 68%);
+          pointer-events: none;
+        }
+        .hex-layer {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+        .hex-shape {
+          position: absolute;
+          opacity: 0.42;
+        }
+      </style>
+      <div data-hf-id="hf-6mm1" id="root" data-composition-id="bg-stage" data-width="1080" data-height="1920" data-duration="15">
+        <div data-hf-id="hf-6h8b" class="bg-grid" data-layout-ignore="true"></div>
+        <div data-hf-id="hf-wj4c" class="bg-glow-center" data-layout-ignore="true"></div>
+        <div data-hf-id="hf-5cte" class="hex-layer" data-layout-ignore="true">
+          <svg data-hf-id="hf-9lz8" id="hex-1" class="hex-shape" style="left: 64px; top: 440px" width="76" height="84" viewBox="0 0 76 84">
+            <polygon data-hf-id="hf-zyr5" points="38,4 72,23 72,61 38,80 4,61 4,23" fill="#bbf7d0" stroke="#15803d" stroke-opacity="0.22" stroke-width="3" />
+          </svg>
+          <svg data-hf-id="hf-3ig9" id="hex-2" class="hex-shape" style="left: 910px; top: 410px" width="62" height="68" viewBox="0 0 76 84">
+            <polygon data-hf-id="hf-9w7y" points="38,4 72,23 72,61 38,80 4,61 4,23" fill="#fde68a" stroke="#f97316" stroke-opacity="0.25" stroke-width="3" />
+          </svg>
+          <svg data-hf-id="hf-k7zv" id="hex-3" class="hex-shape" style="left: 42px; top: 980px" width="54" height="60" viewBox="0 0 76 84">
+            <polygon data-hf-id="hf-z8l1" points="38,4 72,23 72,61 38,80 4,61 4,23" fill="none" stroke="#f97316" stroke-opacity="0.28" stroke-width="4" />
+          </svg>
+          <svg data-hf-id="hf-axzi" id="hex-4" class="hex-shape" style="left: 938px; top: 920px" width="84" height="92" viewBox="0 0 76 84">
+            <polygon data-hf-id="hf-t3e2" points="38,4 72,23 72,61 38,80 4,61 4,23" fill="#a7f3d0" stroke="#0f766e" stroke-opacity="0.2" stroke-width="3" />
+          </svg>
+          <svg data-hf-id="hf-yiou" id="hex-5" class="hex-shape" style="left: 110px; top: 1470px" width="68" height="76" viewBox="0 0 76 84">
+            <polygon data-hf-id="hf-ezt2" points="38,4 72,23 72,61 38,80 4,61 4,23" fill="#fef08a" stroke="#eab308" stroke-opacity="0.28" stroke-width="3" />
+          </svg>
+          <svg data-hf-id="hf-8bv5" id="hex-6" class="hex-shape" style="left: 880px; top: 1430px" width="58" height="64" viewBox="0 0 76 84">
+            <polygon data-hf-id="hf-hjdf" points="38,4 72,23 72,61 38,80 4,61 4,23" fill="none" stroke="#0f766e" stroke-opacity="0.24" stroke-width="4" />
+          </svg>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const specs = [
+            { id: "#hex-1", dy: -28, rot: 22 },
+            { id: "#hex-2", dy: 24, rot: -18 },
+            { id: "#hex-3", dy: -22, rot: 30 },
+            { id: "#hex-4", dy: 30, rot: -25 },
+            { id: "#hex-5", dy: -24, rot: 16 },
+            { id: "#hex-6", dy: 20, rot: -22 },
+          ];
+          specs.forEach((s) => {
+            tl.fromTo(
+              s.id,
+              { y: 0, rotation: 0 },
+              { y: s.dy, rotation: s.rot, duration: 7.5, ease: "sine.inOut" },
+              0,
+            );
+            tl.to(
+              s.id,
+              { y: 0, rotation: 0, duration: 7.5, ease: "sine.inOut" },
+              7.5,
+            );
+          });
+          window.__timelines = window.__timelines || {};
+          window.__timelines["bg-stage"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "templates": [
+    {
+      "id": "job-alert-3d",
+      "name": "GitCommitCareer 3D Job Alert",
+      "path": "templates/job-alert-3d",
+      "defaultBrand": "gitcommitcareer",
+      "format": { "width": 1080, "height": 1920, "fps": 30, "duration": 15 },
+      "useCases": ["Internship / Job alerts", "Hiring announcements", "Hinglish 15s shorts"],
+      "voiceDefault": "human-inbox",
+      "scenes": [
+        "bg-stage",
+        "branding-overlay",
+        "character-3d",
+        "scene1-announce",
+        "scene2-role",
+        "scene3-details",
+        "scene4-badges",
+        "scene5-cta"
+      ]
+    },
+    {
+      "id": "ui-explainer-grid",
+      "name": "UI Explainer Grid (4-Part Stack / Tool Breakdown)",
+      "path": "templates/ui-explainer-grid",
+      "defaultBrand": "tech-explainer",
+      "format": { "width": 1080, "height": 1920, "fps": 30, "duration": 44 },
+      "useCases": ["Top N tools / plugins", "SaaS / AI workflow explainers", "Code & repo walkthroughs"],
+      "voiceDefault": "kokoro-or-inbox",
+      "scenes": [
+        "scene1-intro",
+        "scene2-gsd",
+        "scene3-roocode-repo",
+        "scene4-roocode-models",
+        "scene5-continuous",
+        "scene6-ralph",
+        "scene7-coderabbit-intro",
+        "scene8-coderabbit-review",
+        "scene9-cta",
+        "captions-layer"
+      ]
+    }
+  ]
+}

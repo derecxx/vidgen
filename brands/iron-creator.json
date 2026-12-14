@@ -1,0 +1,15 @@
+{
+  "brandId": "iron-creator",
+  "name": "Iron Creator",
+  "handle": "@ironcreator",
+  "defaultTemplate": "ui-explainer-grid",
+  "voiceMode": "human-inbox",
+  "palette": {
+    "lightBg": "#f7f7f5",
+    "darkBg": "#0d0f12",
+    "accent": "#ef4444",
+    "success": "#22c55e",
+    "captionBg": "rgba(18, 18, 22, 0.95)",
+    "captionHighlight": "#f87171"
+  }
+}

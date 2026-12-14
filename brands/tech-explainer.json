@@ -1,0 +1,15 @@
+{
+  "brandId": "tech-explainer",
+  "name": "Tech Explainer",
+  "defaultTemplate": "ui-explainer-grid",
+  "voiceMode": "kokoro-or-inbox",
+  "defaultVoice": "am_michael",
+  "palette": {
+    "lightBg": "#faf9f4",
+    "darkBg": "#090d0b",
+    "accent": "#ff5a36",
+    "success": "#16a34a",
+    "captionBg": "rgba(22, 22, 25, 0.95)",
+    "captionHighlight": "#ff805e"
+  }
+}

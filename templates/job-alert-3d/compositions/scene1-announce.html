@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          font-family: Outfit, Inter, sans-serif;
+        }
+        .s1-wrap {
+          position: absolute;
+          top: 356px;
+          left: 84px;
+          right: 84px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .logo-card {
+          background: rgba(255, 255, 255, 0.96);
+          padding: 22px 48px;
+          border-radius: 28px;
+          border: 3px solid rgba(249, 115, 22, 0.35);
+          box-shadow: 0 18px 42px rgba(15, 37, 75, 0.12);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .logo-img {
+          width: 340px;
+          height: auto;
+          display: block;
+          object-fit: contain;
+        }
+        .s1-headline {
+          margin-top: 24px;
+          font-size: 86px;
+          line-height: 1.02;
+          font-weight: 900;
+          letter-spacing: -0.02em;
+          text-transform: uppercase;
+          color: #0f254b;
+          text-shadow: 0 4px 0 rgba(255, 255, 255, 0.85);
+        }
+        .s1-hiring-pill {
+          margin-top: 18px;
+          padding: 14px 42px;
+          border-radius: 999px;
+          background: #0f766e;
+          color: #ffffff;
+          font-size: 36px;
+          font-weight: 800;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          box-shadow: 0 12px 28px rgba(15, 118, 110, 0.28);
+        }
+        .s1-stipend-tag {
+          margin-top: 20px;
+          padding: 16px 38px;
+          border-radius: 22px;
+          background: #15803d;
+          border: 4px solid #ffffff;
+          color: #ffffff;
+          font-size: 40px;
+          font-weight: 900;
+          letter-spacing: 0.02em;
+          box-shadow: 0 16px 34px rgba(21, 128, 61, 0.28);
+        }
+      </style>
+      <div data-hf-id="hf-4o7h" id="root" data-composition-id="scene1-announce" data-width="1080" data-height="1920" data-duration="3.15">
+        <div data-hf-id="hf-q8qd" class="s1-wrap">
+          <div data-hf-id="hf-kjz9" id="s1-logo-card" class="logo-card">
+            <img data-hf-id="hf-6f6t" class="logo-img" src="assets/juspaylogo.svg" alt="Juspay">
+          </div>
+          <h1 data-hf-id="hf-6rrk" id="s1-headline" class="s1-headline">JUSPAY JOB!</h1>
+          <div data-hf-id="hf-74pl" id="s1-hiring" class="s1-hiring-pill">WE ARE HIRING</div>
+          <div data-hf-id="hf-wvf9" id="s1-stipend" class="s1-stipend-tag">₹60,000 / MONTH</div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+
+          // Frame 0 starts visible & already in motion (never blank)
+          tl.fromTo(
+            "#s1-logo-card",
+            { scale: 0.82, y: 12, opacity: 0.92 },
+            { scale: 1, y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" },
+            0,
+          );
+          tl.fromTo(
+            "#s1-headline",
+            { scale: 0.84, y: 20, opacity: 0.9 },
+            { scale: 1, y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.8)" },
+            0.12,
+          );
+          tl.fromTo(
+            "#s1-hiring",
+            { scale: 0.72, y: 18, opacity: 0 },
+            { scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.7)" },
+            0.38,
+          );
+          tl.fromTo(
+            "#s1-stipend",
+            { scale: 0.55, rotation: -12, y: 24, opacity: 0 },
+            { scale: 1, rotation: -4, y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.9)" },
+            0.65,
+          );
+
+          // Coordinated exit before Scene 2
+          tl.fromTo(
+            "#s1-logo-card, #s1-headline, #s1-hiring, #s1-stipend",
+            { y: 0, opacity: 1 },
+            { y: -42, opacity: 0, duration: 0.28, stagger: 0.03, ease: "power3.in", immediateRender: false },
+            2.76,
+          );
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene1-announce"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

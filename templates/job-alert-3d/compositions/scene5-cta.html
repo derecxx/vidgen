@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          font-family: Outfit, Inter, sans-serif;
+        }
+        /* Diagonal green & yellow wipe container */
+        .wipe-layer {
+          position: absolute;
+          inset: 0;
+          z-index: 40;
+          pointer-events: none;
+        }
+        .wipe-band {
+          position: absolute;
+          left: -50%;
+          top: -35%;
+          width: 200%;
+          height: 170%;
+          transform-origin: center center;
+        }
+        .wipe-green {
+          background: #15803d;
+        }
+        .wipe-yellow {
+          background: #facc15;
+        }
+
+        /* Scene 5 revealed stage */
+        .s5-stage {
+          position: absolute;
+          inset: 0;
+          z-index: 10;
+          background:
+            radial-gradient(circle at 50% 15%, rgba(254, 243, 199, 0.95) 0%, rgba(220, 244, 233, 0) 68%),
+            linear-gradient(180deg, #fff8dc 0%, #e4f6ec 40%, #cff0df 100%);
+        }
+        .s5-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(to right, rgba(15, 37, 75, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(15, 37, 75, 0.045) 1px, transparent 1px);
+          background-size: 48px 48px;
+        }
+
+        .s5-header {
+          position: absolute;
+          top: 356px;
+          left: 84px;
+          right: 84px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .cta-headline {
+          font-size: 88px;
+          line-height: 1.0;
+          font-weight: 900;
+          color: #0f254b;
+          text-transform: uppercase;
+          letter-spacing: -0.02em;
+        }
+        .cta-subpill {
+          margin-top: 14px;
+          padding: 12px 36px;
+          border-radius: 999px;
+          background: #facc15;
+          border: 4px solid #0f254b;
+          color: #0f254b;
+          font-size: 34px;
+          font-weight: 900;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          box-shadow: 0 12px 26px rgba(15, 37, 75, 0.14);
+        }
+
+        /* Realistic Smartphone Mockup */
+        .phone-wrap {
+          position: absolute;
+          left: 50%;
+          top: 556px;
+          width: 452px;
+          height: 880px;
+          margin-left: -226px;
+        }
+        .phone-body {
+          width: 100%;
+          height: 100%;
+          border-radius: 62px;
+          padding: 15px;
+          background: linear-gradient(145deg, #343740, #1b1d22 44%, #111318);
+          border: 2px solid rgba(255, 255, 255, 0.25);
+          box-shadow:
+            0 44px 90px rgba(15, 37, 75, 0.28),
+            0 14px 28px rgba(15, 37, 75, 0.18),
+            inset 0 2px 0 rgba(255, 255, 255, 0.24);
+          position: relative;
+        }
+        .phone-island {
+          position: absolute;
+          top: 26px;
+          left: 50%;
+          width: 122px;
+          height: 30px;
+          margin-left: -61px;
+          border-radius: 999px;
+          background: #050607;
+          z-index: 5;
+        }
+        .phone-screen {
+          width: 100%;
+          height: 100%;
+          border-radius: 48px;
+          background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+          overflow: hidden;
+          padding: 72px 24px 28px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          box-shadow: inset 0 0 0 1px rgba(15, 37, 75, 0.12);
+        }
+        .app-creator-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          width: 100%;
+          padding-bottom: 16px;
+          border-bottom: 2px solid #e2e8f0;
+        }
+        .app-creator-left {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          min-width: 0;
+        }
+        .app-avatar {
+          width: 46px;
+          height: 46px;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 2px solid #f97316;
+          flex-shrink: 0;
+        }
+        .app-title-col {
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+        }
+        .app-handle {
+          font-size: 19px;
+          font-weight: 800;
+          color: #0f254b;
+          white-space: nowrap;
+        }
+        .app-sub {
+          font-family: Inter, sans-serif;
+          font-size: 14px;
+          font-weight: 600;
+          color: #64748b;
+          white-space: nowrap;
+        }
+        .app-mini-follow {
+          padding: 8px 16px;
+          border-radius: 10px;
+          background: #0064e0;
+          color: #ffffff;
+          font-family: Inter, sans-serif;
+          font-size: 15px;
+          font-weight: 700;
+          flex-shrink: 0;
+        }
+        .app-job-card {
+          margin-top: 22px;
+          width: 100%;
+          background: #ffffff;
+          border-radius: 24px;
+          border: 3px solid #f97316;
+          padding: 22px 20px;
+          box-shadow: 0 14px 30px rgba(15, 37, 75, 0.1);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .app-logo {
+          width: 180px;
+          height: auto;
+          display: block;
+          object-fit: contain;
+        }
+        .app-role {
+          margin-top: 16px;
+          font-size: 34px;
+          font-weight: 900;
+          color: #0f254b;
+        }
+        .app-meta {
+          margin-top: 8px;
+          font-family: Inter, sans-serif;
+          font-size: 19px;
+          font-weight: 700;
+          color: #0f766e;
+          line-height: 1.38;
+        }
+        .app-apply-btn {
+          margin-top: 22px;
+          width: 100%;
+          padding: 18px 16px;
+          border-radius: 16px;
+          background: linear-gradient(135deg, #f97316, #ea580c);
+          color: #ffffff;
+          font-size: 25px;
+          font-weight: 900;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          box-shadow: 0 12px 24px rgba(249, 115, 22, 0.35);
+        }
+        .app-extra-link {
+          margin-top: 14px;
+          width: 100%;
+          padding: 14px 18px;
+          border-radius: 14px;
+          background: #f1f5f9;
+          color: #334155;
+          font-family: Inter, sans-serif;
+          font-size: 18px;
+          font-weight: 700;
+          text-align: center;
+        }
+        .cta-arrow-wrap {
+          position: absolute;
+          left: 112px;
+          top: 896px;
+          z-index: 30;
+          pointer-events: none;
+        }
+
+        /* Animated Follow GitCommitCareer Banner below phone */
+        .follow-banner {
+          position: absolute;
+          left: 84px;
+          right: 84px;
+          top: 1468px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 18px;
+          padding: 18px 26px;
+          border-radius: 28px;
+          background: #ffffff;
+          border: 4px solid #0f254b;
+          box-shadow: 0 18px 40px rgba(15, 37, 75, 0.16);
+        }
+        .follow-left {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          min-width: 0;
+        }
+        .follow-dp {
+          width: 68px;
+          height: 68px;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 3px solid #f97316;
+          flex-shrink: 0;
+        }
+        .follow-copy {
+          display: flex;
+          flex-direction: column;
+        }
+        .follow-kicker {
+          font-size: 21px;
+          font-weight: 700;
+          color: #0f766e;
+          letter-spacing: 0.02em;
+        }
+        .follow-name {
+          font-size: 32px;
+          font-weight: 900;
+          color: #0f254b;
+          letter-spacing: -0.01em;
+        }
+        .follow-btn {
+          padding: 16px 30px;
+          border-radius: 18px;
+          background: #0064e0;
+          color: #ffffff;
+          font-size: 28px;
+          font-weight: 900;
+          letter-spacing: 0.02em;
+          box-shadow: 0 10px 22px rgba(0, 100, 224, 0.35);
+          flex-shrink: 0;
+          white-space: nowrap;
+        }
+      </style>
+      <div
+        id="root"
+        data-composition-id="scene5-cta"
+        data-width="1080"
+        data-height="1920"
+        data-duration="3.05"
+      >
+        <div id="s5-stage" class="s5-stage">
+          <div class="s5-grid" data-layout-ignore="true"></div>
+          <div class="s5-header">
+            <h2 id="s5-apply" class="cta-headline">APPLY NOW</h2>
+            <div id="s5-bio" class="cta-subpill">LINK IN BIO</div>
+          </div>
+
+          <div id="s5-phone" class="phone-wrap">
+            <div class="phone-body">
+              <div class="phone-island"></div>
+              <div class="phone-screen">
+                <div class="app-creator-bar">
+                  <div class="app-creator-left">
+                    <img class="app-avatar" src="assets/creator-avatar.jpg" alt="GitCommitCareer" />
+                    <div class="app-title-col">
+                      <span class="app-handle">GitCommitCareer</span>
+                      <span class="app-sub">@gitcommitcareer</span>
+                    </div>
+                  </div>
+                  <div class="app-mini-follow">Follow</div>
+                </div>
+
+                <div class="app-job-card">
+                  <img class="app-logo" src="assets/juspaylogo.svg" alt="Juspay" />
+                  <div class="app-role">SDE Intern</div>
+                  <div class="app-meta">
+                    Batch 2027 / 2028<br />
+                    ₹60,000/month · Bangalore
+                  </div>
+                  <div id="s5-btn" class="app-apply-btn">Apply Now →</div>
+                </div>
+
+                <div class="app-extra-link">All Hiring Alerts</div>
+                <div class="app-extra-link">Career Hacks &amp; Prep</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="s5-arrow" class="cta-arrow-wrap" data-layout-ignore="true">
+            <svg width="265" height="175" viewBox="0 0 265 175" fill="none">
+              <path
+                d="M16 18C26 96 92 134 240 124"
+                stroke="#f97316"
+                stroke-width="14"
+                stroke-linecap="round"
+              />
+              <path
+                d="M210 96L248 124L210 152"
+                stroke="#f97316"
+                stroke-width="14"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <div id="s5-follow-card" class="follow-banner">
+            <div class="follow-left">
+              <img class="follow-dp" src="assets/creator-avatar.jpg" alt="GitCommitCareer" />
+              <div class="follow-copy">
+                <span class="follow-name">GitCommitCareer</span>
+                <span class="follow-kicker">Follow GitCommitCareer for more</span>
+              </div>
+            </div>
+            <div id="s5-follow-btn" class="follow-btn">+ Follow</div>
+          </div>
+        </div>
+
+        <div class="wipe-layer" data-layout-ignore="true">
+          <div id="wipe-green" class="wipe-band wipe-green"></div>
+          <div id="wipe-yellow" class="wipe-band wipe-yellow"></div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+
+          // Diagonal green & yellow wipe transition (0..0.60s local)
+          tl.fromTo(
+            "#wipe-green",
+            { x: -1650, y: 1200, rotation: -28 },
+            { x: 1650, y: -1200, rotation: -28, duration: 0.56, ease: "power2.inOut" },
+            0,
+          );
+          tl.fromTo(
+            "#wipe-yellow",
+            { x: -1800, y: 1300, rotation: -28 },
+            { x: 1800, y: -1300, rotation: -28, duration: 0.56, ease: "power2.inOut" },
+            0.08,
+          );
+
+          // Stage reveals right as the diagonal wipe clears center
+          tl.fromTo(
+            "#s5-stage",
+            { opacity: 0 },
+            { opacity: 1, duration: 0.22, ease: "power1.out" },
+            0.22,
+          );
+
+          // Headline + supporting badge
+          tl.fromTo(
+            "#s5-apply",
+            { scale: 0.72, y: 30, opacity: 0 },
+            { scale: 1, y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.7)" },
+            0.40,
+          );
+          tl.fromTo(
+            "#s5-bio",
+            { scale: 0.72, y: 24, opacity: 0 },
+            { scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.7)" },
+            0.55,
+          );
+
+          // Smartphone slides up from bottom, slightly rotates, settles cleanly
+          tl.fromTo(
+            "#s5-phone",
+            { y: 960, rotation: 7, scale: 0.9, opacity: 0 },
+            { y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.72, ease: "power3.out" },
+            0.38,
+          );
+
+          // Arrow enters and nudges gently toward Apply Now button
+          tl.fromTo(
+            "#s5-arrow",
+            { x: -45, y: 20, scale: 0.7, opacity: 0 },
+            { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.8)" },
+            1.02,
+          );
+          tl.fromTo(
+            "#s5-arrow",
+            { x: 0 },
+            { x: 14, duration: 0.36, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false },
+            1.46,
+          );
+
+          // Gentle highlight pulse on the phone's Apply Now button
+          tl.fromTo(
+            "#s5-btn",
+            { scale: 1 },
+            { scale: 1.05, duration: 0.36, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false },
+            1.46,
+          );
+
+          // Animated Follow GitCommitCareer banner pops up below phone + Follow button pulses
+          tl.fromTo(
+            "#s5-follow-card",
+            { y: 70, scale: 0.9, opacity: 0 },
+            { y: 0, scale: 1, opacity: 1, duration: 0.46, ease: "back.out(1.7)" },
+            1.05,
+          );
+          tl.fromTo(
+            "#s5-follow-btn",
+            { scale: 1 },
+            { scale: 1.08, duration: 0.32, ease: "back.out(2)", yoyo: true, repeat: 3, immediateRender: false },
+            1.52,
+          );
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene5-cta"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

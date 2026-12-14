@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          font-family: Outfit, Inter, sans-serif;
+        }
+        .s2-wrap {
+          position: absolute;
+          top: 356px;
+          left: 84px;
+          right: 84px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .role-card {
+          width: 100%;
+          background: #ffffff;
+          border-radius: 34px;
+          border: 5px solid #f97316;
+          box-shadow:
+            0 24px 52px rgba(15, 37, 75, 0.14),
+            0 6px 0 rgba(249, 115, 22, 0.18);
+          padding: 34px 36px 38px;
+          text-align: center;
+        }
+        .role-eyebrow {
+          display: inline-block;
+          padding: 10px 26px;
+          border-radius: 999px;
+          background: #fff7ed;
+          border: 2px solid #fdba74;
+          color: #ea580c;
+          font-size: 26px;
+          font-weight: 800;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+        }
+        .role-title {
+          margin-top: 24px;
+          font-size: 94px;
+          line-height: 1.02;
+          font-weight: 900;
+          letter-spacing: -0.02em;
+          color: #0f254b;
+          text-transform: uppercase;
+        }
+        .role-company-sub {
+          margin-top: 14px;
+          font-size: 32px;
+          font-weight: 700;
+          color: #0f766e;
+          letter-spacing: 0.04em;
+        }
+        .chips-row {
+          margin-top: 24px;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 16px;
+        }
+        .float-chip {
+          padding: 15px 30px;
+          border-radius: 20px;
+          font-size: 30px;
+          font-weight: 800;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          box-shadow: 0 14px 28px rgba(15, 37, 75, 0.14);
+          border: 3px solid #ffffff;
+        }
+        .chip-type {
+          background: #facc15;
+          color: #0f254b;
+        }
+        .chip-loc {
+          background: #0f766e;
+          color: #ffffff;
+        }
+        .chip-batch {
+          background: #fff7ed;
+          color: #0f254b;
+          border-color: #f97316;
+        }
+      </style>
+      <div data-hf-id="hf-rxez" id="root" data-composition-id="scene2-role" data-width="1080" data-height="1920" data-duration="3.2">
+        <div data-hf-id="hf-xwl4" class="s2-wrap">
+          <div data-hf-id="hf-4nqd" id="s2-card" class="role-card">
+            <span data-hf-id="hf-5lmi" class="role-eyebrow">OPEN POSITION</span>
+            <h2 data-hf-id="hf-hff4" class="role-title">SDE INTERN</h2>
+            <div data-hf-id="hf-ehph" class="role-company-sub">JUSPAY · ENGINEERING</div>
+          </div>
+          <div data-hf-id="hf-7bg2" class="chips-row">
+            <div data-hf-id="hf-yq9h" id="s2-chip-type" class="float-chip chip-type">INTERNSHIP</div>
+            <div data-hf-id="hf-otqu" id="s2-chip-loc" class="float-chip chip-loc">BANGALORE</div>
+            <div data-hf-id="hf-6q6f" id="s2-chip-batch" class="float-chip chip-batch">BATCH: 2027 / 2028</div>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+
+          tl.fromTo(
+            "#s2-card",
+            { x: -160, opacity: 0, scale: 0.94 },
+            { x: 0, opacity: 1, scale: 1, duration: 0.52, ease: "power4.out" },
+            0.08,
+          );
+          tl.fromTo(
+            "#s2-chip-type",
+            { scale: 0.55, y: 24, rotation: -10, opacity: 0 },
+            { scale: 1, y: 0, rotation: -3, opacity: 1, duration: 0.4, ease: "back.out(1.8)" },
+            0.38,
+          );
+          tl.fromTo(
+            "#s2-chip-loc",
+            { scale: 0.55, y: 24, rotation: 10, opacity: 0 },
+            { scale: 1, y: 0, rotation: 2.5, opacity: 1, duration: 0.4, ease: "back.out(1.8)" },
+            0.52,
+          );
+          tl.fromTo(
+            "#s2-chip-batch",
+            { scale: 0.55, y: 24, rotation: -8, opacity: 0 },
+            { scale: 1, y: 0, rotation: -1.5, opacity: 1, duration: 0.4, ease: "back.out(1.8)" },
+            0.66,
+          );
+
+          // Coordinated exit
+          tl.fromTo(
+            "#s2-card, #s2-chip-type, #s2-chip-loc, #s2-chip-batch",
+            { y: 0, opacity: 1 },
+            { y: -44, opacity: 0, duration: 0.28, stagger: 0.025, ease: "power3.in", immediateRender: false },
+            2.82,
+          );
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene2-role"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

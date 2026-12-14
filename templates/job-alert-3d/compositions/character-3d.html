@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+        #char-canvas {
+          position: absolute;
+          inset: 0;
+          width: 1080px;
+          height: 1920px;
+          display: block;
+        }
+      </style>
+      <div data-hf-id="hf-v9cn" id="root" data-composition-id="character-3d" data-width="1080" data-height="1920" data-duration="12.35">
+        <canvas data-hf-id="hf-jfsj" id="char-canvas" width="1080" height="1920"></canvas>
+      </div>
+      <script type="module">
+        import * as THREE from "./lib/three.module.js";
+
+        const canvas = document.getElementById("char-canvas");
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          alpha: true,
+          antialias: true,
+          powerPreference: "high-performance",
+        });
+        renderer.setSize(1080, 1920, false);
+        renderer.setPixelRatio(1);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(28, 1080 / 1920, 0.1, 50);
+        camera.position.set(0, 2.05, 11.4);
+        camera.lookAt(0, 1.05, 0);
+
+        // Studio 3-point lighting for soft Pixar-like corporate 3D look
+        const hemi = new THREE.HemisphereLight(0xfefce8, 0x99f6e4, 1.15);
+        scene.add(hemi);
+
+        const keyLight = new THREE.DirectionalLight(0xfffbeb, 1.85);
+        keyLight.position.set(3.4, 5.2, 5.0);
+        scene.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.85);
+        fillLight.position.set(-4.2, 2.2, 3.6);
+        scene.add(fillLight);
+
+        const rimLight = new THREE.DirectionalLight(0xfb923c, 0.95);
+        rimLight.position.set(0.5, 3.5, -4.5);
+        scene.add(rimLight);
+
+        // Soft analytical ground shadow texture
+        function makeShadowTexture() {
+          const c = document.createElement("canvas");
+          c.width = 256;
+          c.height = 256;
+          const ctx = c.getContext("2d");
+          const g = ctx.createRadialGradient(128, 128, 16, 128, 128, 124);
+          g.addColorStop(0, "rgba(15, 37, 75, 0.28)");
+          g.addColorStop(0.6, "rgba(15, 37, 75, 0.10)");
+          g.addColorStop(1, "rgba(15, 37, 75, 0.0)");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 256, 256);
+          const tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          return tex;
+        }
+
+        // Crisp "JOB" plaque texture on the front of the 3D orange platform
+        function makePlatformBadgeTexture() {
+          const c = document.createElement("canvas");
+          c.width = 512;
+          c.height = 160;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#ea580c";
+          ctx.fillRect(0, 0, 512, 160);
+
+          // Inner white pill badge
+          const x = 128, y = 24, w = 256, h = 112, r = 56;
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, r);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = "#fde047";
+          ctx.stroke();
+
+          ctx.fillStyle = "#0f254b";
+          ctx.font = "900 72px Outfit, Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("JOB", 256, 84);
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          return tex;
+        }
+
+        // Laptop screen texture (clean code & payment UI motif)
+        function makeLaptopScreenTexture() {
+          const c = document.createElement("canvas");
+          c.width = 256;
+          c.height = 160;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#0f254b";
+          ctx.fillRect(0, 0, 256, 160);
+          ctx.fillStyle = "#38bdf8";
+          ctx.fillRect(22, 26, 95, 14);
+          ctx.fillStyle = "#4ade80";
+          ctx.fillRect(22, 54, 150, 12);
+          ctx.fillStyle = "#facc15";
+          ctx.fillRect(42, 78, 125, 12);
+          ctx.fillStyle = "#f97316";
+          ctx.fillRect(42, 102, 175, 12);
+          ctx.fillStyle = "#93c5fd";
+          ctx.fillRect(22, 126, 110, 12);
+          const tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          return tex;
+        }
+
+        const rig = new THREE.Group();
+        scene.add(rig);
+
+        // Ground shadow plane
+        const shadowPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(3.4, 1.3),
+          new THREE.MeshBasicMaterial({
+            map: makeShadowTexture(),
+            transparent: true,
+            depthWrite: false,
+          }),
+        );
+        shadowPlane.rotation.x = -Math.PI / 2;
+        shadowPlane.position.set(0, -0.56, 0);
+        rig.add(shadowPlane);
+
+        // Orange 3D rectangular platform
+        const orangeMat = new THREE.MeshStandardMaterial({
+          color: 0xf97316,
+          roughness: 0.36,
+          metalness: 0.05,
+        });
+        const orangeTopMat = new THREE.MeshStandardMaterial({
+          color: 0xfb923c,
+          roughness: 0.32,
+          metalness: 0.04,
+        });
+        const orangeFrontMat = new THREE.MeshStandardMaterial({
+          map: makePlatformBadgeTexture(),
+          roughness: 0.38,
+          metalness: 0.04,
+        });
+
+        const platform = new THREE.Group();
+        rig.add(platform);
+
+        const baseBox = new THREE.Mesh(
+          new THREE.BoxGeometry(2.18, 0.44, 1.36),
+          [
+            orangeMat, // right
+            orangeMat, // left
+            orangeTopMat, // top
+            orangeMat, // bottom
+            orangeFrontMat, // front (+z)
+            orangeMat, // back
+          ],
+        );
+        baseBox.position.y = -0.28;
+        platform.add(baseBox);
+
+        // Beveled yellow trim strip on platform top edge
+        const trimGeo = new THREE.BoxGeometry(2.24, 0.06, 1.42);
+        const trimMat = new THREE.MeshStandardMaterial({
+          color: 0xfacc15,
+          roughness: 0.35,
+        });
+        const trimMesh = new THREE.Mesh(trimGeo, trimMat);
+        trimMesh.position.y = -0.04;
+        platform.add(trimMesh);
+
+        // Character Root sitting on top of the platform (y = 0)
+        const character = new THREE.Group();
+        character.position.y = 0;
+        rig.add(character);
+
+        // Materials
+        const shirtMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.45 });
+        const collarMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
+        const trouserMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 });
+        const shoeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 });
+        const soleMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xf2be96, roughness: 0.48 });
+        const hairMat = new THREE.MeshStandardMaterial({ color: 0x1a202c, roughness: 0.55 });
+        const darkEyeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2 });
+        const whiteEyeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.1 });
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0x0f254b, roughness: 0.3, metalness: 0.2 });
+        const laptopBodyMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.28, metalness: 0.45 });
+
+        // Cushion / low seat on platform so sitting posture reads cleanly
+        const seatMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.46, 0.5, 0.14, 24),
+          new THREE.MeshStandardMaterial({ color: 0x0f254b, roughness: 0.5 }),
+        );
+        seatMesh.position.set(0, 0.06, -0.08);
+        character.add(seatMesh);
+
+        // Seated legs (dark trousers) extending forward
+        function buildLeg(x) {
+          const legGroup = new THREE.Group();
+          legGroup.position.set(x, 0.18, 0.04);
+
+          const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.36, 8, 16), trouserMat);
+          thigh.rotation.x = Math.PI / 2 - 0.12;
+          thigh.position.set(0, 0, 0.24);
+          legGroup.add(thigh);
+
+          const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.24, 8, 16), trouserMat);
+          shin.rotation.x = 0.28;
+          shin.position.set(0, -0.11, 0.49);
+          legGroup.add(shin);
+
+          const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.12, 0.34), shoeMat);
+          shoe.position.set(0, -0.17, 0.58);
+          legGroup.add(shoe);
+
+          const sole = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, 0.35), soleMat);
+          sole.position.set(0, -0.22, 0.58);
+          legGroup.add(sole);
+
+          return legGroup;
+        }
+        character.add(buildLeg(-0.22));
+        character.add(buildLeg(0.22));
+
+        // Upper body group (for breathing & slight forward lean)
+        const upperBody = new THREE.Group();
+        upperBody.position.set(0, 0.2, -0.06);
+        character.add(upperBody);
+
+        // Blue shirt torso
+        const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.36, 12, 24), shirtMat);
+        torso.scale.set(1.05, 1.0, 0.78);
+        torso.position.y = 0.34;
+        upperBody.add(torso);
+
+        // White collar ring
+        const collar = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.048, 10, 24), collarMat);
+        collar.rotation.x = Math.PI / 2 + 0.18;
+        collar.position.set(0, 0.64, 0.03);
+        upperBody.add(collar);
+
+        // Neck
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.16, 16), skinMat);
+        neck.position.set(0, 0.7, 0.02);
+        upperBody.add(neck);
+
+        // Head group
+        const headGroup = new THREE.Group();
+        headGroup.position.set(0, 1.06, 0.04);
+        upperBody.add(headGroup);
+
+        const headSphere = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24), skinMat);
+        headSphere.scale.set(1.0, 1.04, 0.96);
+        headGroup.add(headSphere);
+
+        // Ears
+        const earL = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 16), skinMat);
+        earL.position.set(-0.41, -0.02, 0.0);
+        headGroup.add(earL);
+        const earR = earL.clone();
+        earR.position.x = 0.41;
+        headGroup.add(earR);
+
+        // Hair cap + front swept tuft
+        const hairCap = new THREE.Mesh(
+          new THREE.SphereGeometry(0.44, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.56),
+          hairMat,
+        );
+        hairCap.rotation.x = -0.28;
+        hairCap.position.set(0, 0.04, -0.03);
+        headGroup.add(hairCap);
+
+        const hairQuiff = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.34, 8, 16), hairMat);
+        hairQuiff.rotation.z = Math.PI / 2 - 0.18;
+        hairQuiff.rotation.y = 0.15;
+        hairQuiff.position.set(0.04, 0.35, 0.18);
+        headGroup.add(hairQuiff);
+
+        // Eyes (wrapped for blink scaling)
+        function buildEye(x) {
+          const eyeWrap = new THREE.Group();
+          eyeWrap.position.set(x, 0.02, 0.38);
+
+          const eyeball = new THREE.Mesh(new THREE.SphereGeometry(0.062, 16, 16), darkEyeMat);
+          eyeball.scale.set(0.95, 1.15, 0.6);
+          eyeWrap.add(eyeball);
+
+          const catchlight = new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 10), whiteEyeMat);
+          catchlight.position.set(0.022, 0.024, 0.036);
+          eyeWrap.add(catchlight);
+
+          return eyeWrap;
+        }
+        const eyeL = buildEye(-0.145);
+        const eyeR = buildEye(0.145);
+        headGroup.add(eyeL);
+        headGroup.add(eyeR);
+
+        // Friendly eyebrows
+        const browL = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.1, 6, 10), hairMat);
+        browL.rotation.z = Math.PI / 2 - 0.08;
+        browL.position.set(-0.145, 0.135, 0.38);
+        headGroup.add(browL);
+
+        const browR = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.1, 6, 10), hairMat);
+        browR.rotation.z = Math.PI / 2 + 0.08;
+        browR.position.set(0.145, 0.135, 0.38);
+        headGroup.add(browR);
+
+        // Glasses frames
+        const glassL = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.014, 10, 24), frameMat);
+        glassL.position.set(-0.145, 0.02, 0.415);
+        headGroup.add(glassL);
+
+        const glassR = glassL.clone();
+        glassR.position.x = 0.145;
+        headGroup.add(glassR);
+
+        const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.016, 0.02), frameMat);
+        bridge.position.set(0, 0.035, 0.42);
+        headGroup.add(bridge);
+
+        // Friendly smile arc
+        const smile = new THREE.Mesh(
+          new THREE.TorusGeometry(0.095, 0.016, 8, 20, Math.PI * 0.72),
+          new THREE.MeshStandardMaterial({ color: 0xb4533c, roughness: 0.4 }),
+        );
+        smile.rotation.z = Math.PI + Math.PI * 0.14;
+        smile.position.set(0, -0.14, 0.385);
+        headGroup.add(smile);
+
+        // Arms & Hands reaching to laptop
+        function buildArm(side) {
+          const shoulder = new THREE.Group();
+          shoulder.position.set(side * 0.36, 0.54, 0.02);
+
+          const upperArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.095, 0.24, 8, 16), shirtMat);
+          upperArm.rotation.z = side * -0.25;
+          upperArm.rotation.x = -0.45;
+          upperArm.position.set(side * 0.04, -0.14, 0.1);
+          shoulder.add(upperArm);
+
+          const forearmWrap = new THREE.Group();
+          forearmWrap.position.set(side * 0.06, -0.26, 0.2);
+          shoulder.add(forearmWrap);
+
+          const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.22, 8, 16), skinMat);
+          forearm.rotation.x = Math.PI / 2 - 0.18;
+          forearm.rotation.z = side * 0.22;
+          forearm.position.set(-side * 0.05, 0.02, 0.13);
+          forearmWrap.add(forearm);
+
+          const hand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 14), skinMat);
+          hand.position.set(-side * 0.09, 0.03, 0.28);
+          forearmWrap.add(hand);
+
+          return { shoulder, forearmWrap };
+        }
+        const leftArm = buildArm(-1);
+        const rightArm = buildArm(1);
+        upperBody.add(leftArm.shoulder);
+        upperBody.add(rightArm.shoulder);
+
+        // Laptop on lap (slightly lower so chin/smile stay cleanly visible)
+        const laptop = new THREE.Group();
+        laptop.position.set(0, 0.21, 0.46);
+        character.add(laptop);
+
+        const laptopBase = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.032, 0.5), laptopBodyMat);
+        laptopBase.rotation.x = 0.08;
+        laptop.add(laptopBase);
+
+        const keyboardMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(0.62, 0.01, 0.28),
+          new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 }),
+        );
+        keyboardMesh.position.set(0, 0.02, -0.02);
+        keyboardMesh.rotation.x = 0.08;
+        laptop.add(keyboardMesh);
+
+        const laptopLid = new THREE.Group();
+        laptopLid.position.set(0, 0.02, 0.23);
+        laptopLid.rotation.x = -0.38;
+        laptop.add(laptopLid);
+
+        const lidOuter = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.48, 0.028), laptopBodyMat);
+        lidOuter.position.set(0, 0.24, 0);
+        laptopLid.add(lidOuter);
+
+        // Glowing emblem on back of laptop (facing camera)
+        const emblem = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.06, 0.06, 0.01, 20),
+          new THREE.MeshStandardMaterial({
+            color: 0x38bdf8,
+            emissive: 0x0284c7,
+            emissiveIntensity: 0.7,
+          }),
+        );
+        emblem.rotation.x = Math.PI / 2;
+        emblem.position.set(0, 0.24, 0.016);
+        laptopLid.add(emblem);
+
+        const screenInner = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.68, 0.42),
+          new THREE.MeshBasicMaterial({ map: makeLaptopScreenTexture() }),
+        );
+        screenInner.rotation.y = Math.PI;
+        screenInner.position.set(0, 0.24, -0.016);
+        laptopLid.add(screenInner);
+
+        // Helper curves for deterministic animation
+        function clamp01(v) {
+          return Math.max(0, Math.min(1, v));
+        }
+        function easeOutBack(x) {
+          const c1 = 1.70158;
+          const c3 = c1 + 1;
+          return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+        }
+        function smoothstep(a, b, x) {
+          const u = clamp01((x - a) / (b - a));
+          return u * u * (3 - 2 * u);
+        }
+        function pulse(t, center, width) {
+          const d = (t - center) / width;
+          if (d < 0 || d > 1) return 0;
+          return Math.sin(d * Math.PI) * Math.exp(-2.2 * d);
+        }
+
+        function renderAt(t) {
+          // 1. Pop-up scale from 0..0.55s (starts visible at 0.45 on frame 0!)
+          const introP = clamp01(t / 0.55);
+          const popScale = 0.45 + 0.55 * easeOutBack(introP);
+
+          // 2. Layout shift between Scenes 1-2, Scene 3 (compact lower for card), Scene 4 (hero lower-center)
+          const toS3 = smoothstep(5.9, 6.45, t);
+          const toS4 = smoothstep(9.85, 10.35, t);
+
+          const baseY = -0.22 + (-0.36 * toS3) + (0.64 * toS4);
+          const stageScale = 0.94 + (-0.22 * toS3) + (0.36 * toS4);
+
+          // 3. Bounce impulses at key info reveals
+          const bounce =
+            0.14 * pulse(t, 0.85, 0.45) +
+            0.12 * pulse(t, 3.25, 0.45) +
+            0.10 * pulse(t, 6.20, 0.45) +
+            0.12 * pulse(t, 10.10, 0.40) +
+            0.10 * pulse(t, 10.45, 0.40) +
+            0.10 * pulse(t, 10.80, 0.40);
+
+          rig.position.y = baseY + bounce;
+          rig.scale.setScalar(popScale * stageScale);
+          rig.rotation.y = Math.sin(t * 0.7) * 0.08 - 0.06;
+
+          // 4. Idle breathing & subtle torso bounce
+          upperBody.position.y = 0.2 + Math.sin(t * 2.4) * 0.018;
+          upperBody.rotation.x = Math.sin(t * 1.6) * 0.03 + 0.04;
+
+          // 5. Head look & occasional nod
+          headGroup.rotation.y = Math.sin(t * 1.15) * 0.14;
+          headGroup.rotation.x = Math.sin(t * 2.1) * 0.05 - 0.04;
+          headGroup.rotation.z = Math.sin(t * 0.9) * 0.04;
+
+          // 6. Blink every 3.1s
+          const blinkCycle = t % 3.1;
+          const blinkScale = blinkCycle > 2.94 ? Math.max(0.1, Math.abs(Math.cos(((blinkCycle - 2.94) / 0.16) * Math.PI))) : 1;
+          eyeL.scale.y = blinkScale;
+          eyeR.scale.y = blinkScale;
+
+          // 7. Typing hand motion
+          leftArm.forearmWrap.position.y = -0.26 + Math.sin(t * 11.5) * 0.018;
+          rightArm.forearmWrap.position.y = -0.26 + Math.sin(t * 11.5 + 1.8) * 0.018;
+
+          renderer.render(scene, camera);
+        }
+
+        const duration = 12.35;
+        const proxy = { t: 0 };
+        const tl = gsap.timeline({ paused: true });
+        tl.to(proxy, {
+          t: duration,
+          duration: duration,
+          ease: "none",
+          onUpdate: () => renderAt(proxy.t),
+        });
+        renderAt(0);
+        tl.seek(0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["character-3d"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

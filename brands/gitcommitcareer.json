@@ -1,0 +1,17 @@
+{
+  "brandId": "gitcommitcareer",
+  "name": "GitCommitCareer",
+  "handle": "@gitcommitcareer",
+  "avatar": "shared/avatars/creator-avatar.jpg",
+  "defaultTemplate": "job-alert-3d",
+  "voiceMode": "human-inbox",
+  "topPillPrefix": "JOB ALERT",
+  "ctaText": "Follow GitCommitCareer for more",
+  "palette": {
+    "bgTop": "#fff8dc",
+    "bgBottom": "#cff0df",
+    "primary": "#0f254b",
+    "accent": "#f97316",
+    "success": "#15803d"
+  }
+}

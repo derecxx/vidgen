@@ -1,0 +1,18 @@
+# Rendered videos & temporary audio artifacts
+*.mp4
+*.mov
+*.mkv
+*.wav
+!shared/**/*.wav
+
+# Raw user voiceover recordings (kept local)
+voice-inbox/*
+!voice-inbox/.gitkeep
+
+# Build & tool caches
+.hyperframes/
+node_modules/
+package-lock.json
+hyperframes.lock.json
+.DS_Store
+Thumbs.db

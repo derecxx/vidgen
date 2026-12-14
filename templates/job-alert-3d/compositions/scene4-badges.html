@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          font-family: Outfit, Inter, sans-serif;
+        }
+        .badge-stage {
+          position: absolute;
+          inset: 0;
+        }
+        .hl-badge {
+          position: absolute;
+          padding: 20px 36px;
+          border-radius: 24px;
+          border: 5px solid #ffffff;
+          font-size: 36px;
+          font-weight: 900;
+          letter-spacing: 0.03em;
+          text-transform: uppercase;
+          color: #0f254b;
+          box-shadow: 0 18px 36px rgba(15, 37, 75, 0.18);
+          white-space: nowrap;
+        }
+        .hl-yellow {
+          left: 96px;
+          top: 354px;
+          background: #facc15;
+        }
+        .hl-green {
+          right: 96px;
+          top: 460px;
+          background: #4ade80;
+        }
+        .hl-red {
+          left: 120px;
+          top: 568px;
+          background: #fb7185;
+        }
+      </style>
+      <div data-hf-id="hf-2z38" id="root" data-composition-id="scene4-badges" data-width="1080" data-height="1920" data-duration="2.35">
+        <div data-hf-id="hf-iyrg" class="badge-stage">
+          <div data-hf-id="hf-00fe" id="s4-b1" class="hl-badge hl-yellow">PAID INTERNSHIP</div>
+          <div data-hf-id="hf-l9dm" id="s4-b2" class="hl-badge hl-green">₹60,000 / MONTH</div>
+          <div data-hf-id="hf-6xpz" id="s4-b3" class="hl-badge hl-red">2027 / 2028 BATCH</div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+
+          tl.fromTo(
+            "#s4-b1",
+            { scale: 0.35, rotation: -16, y: 40, opacity: 0 },
+            { scale: 1, rotation: -4, y: 0, opacity: 1, duration: 0.46, ease: "back.out(1.9)" },
+            0.12,
+          );
+          tl.fromTo(
+            "#s4-b2",
+            { scale: 0.35, rotation: 16, y: 40, opacity: 0 },
+            { scale: 1, rotation: 3.5, y: 0, opacity: 1, duration: 0.46, ease: "back.out(1.9)" },
+            0.44,
+          );
+          tl.fromTo(
+            "#s4-b3",
+            { scale: 0.35, rotation: -12, y: 40, opacity: 0 },
+            { scale: 1, rotation: -2.5, y: 0, opacity: 1, duration: 0.46, ease: "back.out(1.9)" },
+            0.76,
+          );
+          tl.to({}, { duration: 1.13 }, 1.22);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene4-badges"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

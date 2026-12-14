@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background:
+            radial-gradient(circle at 50% 42%, rgba(22, 163, 74, 0.14) 0%, #090d0b 65%),
+            radial-gradient(circle at 50% 88%, rgba(255, 90, 31, 0.14) 0%, transparent 45%);
+          font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .bg-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+          background-size: 56px 56px;
+        }
+        .top-label {
+          position: absolute;
+          top: 96px;
+          left: 72px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          font-size: 26px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          color: #a1a1aa;
+          text-transform: uppercase;
+        }
+        .top-dot {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: #f59e0b;
+        }
+        .progress-bars {
+          position: absolute;
+          top: 102px;
+          right: 72px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .p-bar {
+          width: 38px;
+          height: 7px;
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.2);
+        }
+        .p-bar.done {
+          background: #22c55e;
+        }
+        .p-bar.active {
+          background: #ff5a36;
+        }
+        .badges-row {
+          position: absolute;
+          top: 410px;
+          left: 68px;
+          right: 68px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .cr-pill {
+          padding: 14px 28px;
+          border-radius: 999px;
+          background: #17191c;
+          border: 1.5px solid rgba(255, 255, 255, 0.12);
+          display: inline-flex;
+          align-items: center;
+          gap: 14px;
+          color: #ffffff;
+          font-size: 28px;
+          font-weight: 800;
+        }
+        .rt-pill {
+          padding: 14px 28px;
+          border-radius: 999px;
+          background: rgba(22, 163, 74, 0.14);
+          border: 1.5px solid rgba(34, 197, 94, 0.45);
+          color: #4ade80;
+          font-size: 26px;
+          font-weight: 800;
+        }
+        .code-win {
+          position: absolute;
+          top: 505px;
+          left: 68px;
+          right: 68px;
+          background: #111318;
+          border-radius: 28px;
+          border: 1.5px solid rgba(255, 255, 255, 0.1);
+          box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+          overflow: hidden;
+        }
+        .code-bar {
+          padding: 20px 28px;
+          background: #171a20;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          font-family: Consolas, "Courier New", monospace;
+          font-size: 24px;
+          color: #94a3b8;
+        }
+        .dots {
+          display: flex;
+          gap: 10px;
+        }
+        .dot {
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+        }
+        .code-lines {
+          padding: 24px 0;
+          font-family: Consolas, "Courier New", monospace;
+          font-size: 23px;
+          line-height: 2.2;
+          color: #cbd5e1;
+        }
+        .c-line {
+          padding: 0 28px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          white-space: pre;
+        }
+        .c-num {
+          color: #475569;
+          margin-right: 22px;
+        }
+        .c-kw { color: #93c5fd; }
+        .c-str { color: #86efac; }
+        .line-bug {
+          background: rgba(220, 38, 38, 0.25);
+          border-left: 5px solid #ef4444;
+          color: #fecaca;
+        }
+        .bug-pill {
+          padding: 4px 18px;
+          border-radius: 999px;
+          background: #ffffff;
+          color: #dc2626;
+          font-family: Inter, sans-serif;
+          font-size: 22px;
+          font-weight: 800;
+        }
+        .line-review {
+          background: rgba(245, 158, 11, 0.18);
+          border-left: 5px solid #f59e0b;
+          color: #fde68a;
+        }
+        .rev-pill {
+          padding: 4px 16px;
+          border-radius: 10px;
+          background: rgba(245, 158, 11, 0.25);
+          border: 1px solid #f59e0b;
+          color: #fde68a;
+          font-family: Inter, sans-serif;
+          font-size: 21px;
+          font-weight: 700;
+        }
+        .review-card {
+          position: absolute;
+          top: 1090px;
+          left: 68px;
+          right: 68px;
+          background: #14171c;
+          border-radius: 28px;
+          border: 1.5px solid rgba(255, 255, 255, 0.1);
+          padding: 34px 36px;
+          box-shadow: 0 28px 64px rgba(0, 0, 0, 0.5);
+        }
+        .rc-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .rc-title {
+          font-size: 27px;
+          font-weight: 800;
+          color: #ffffff;
+        }
+        .rc-sub {
+          color: #94a3b8;
+          font-weight: 600;
+        }
+        .before-pill {
+          padding: 8px 20px;
+          border-radius: 999px;
+          background: rgba(245, 158, 11, 0.14);
+          border: 1.5px solid rgba(245, 158, 11, 0.45);
+          color: #fbbf24;
+          font-size: 22px;
+          font-weight: 700;
+        }
+        .bot-row {
+          margin-top: 26px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          font-size: 24px;
+          color: #e2e8f0;
+          font-weight: 700;
+        }
+        .bot-tag {
+          padding: 4px 12px;
+          border-radius: 8px;
+          background: #27272a;
+          color: #a1a1aa;
+          font-size: 20px;
+        }
+        .rc-bottom {
+          margin-top: 28px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .stack-btn {
+          padding: 14px 24px;
+          border-radius: 14px;
+          background: #22262e;
+          border: 1.5px solid rgba(255, 255, 255, 0.12);
+          color: #ffffff;
+          font-size: 23px;
+          font-weight: 700;
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .major-note {
+          font-size: 22px;
+          font-weight: 700;
+          color: #f87171;
+        }
+      </style>
+      <div id="root" data-composition-id="scene8-coderabbit-review" data-width="1080" data-height="1920" data-duration="5.85">
+        <div class="bg-grid" data-layout-ignore="true"></div>
+        <div class="top-label">
+          <span class="top-dot"></span>
+          <span>CODERABBIT · REAL TIME</span>
+        </div>
+        <div class="progress-bars">
+          <div class="p-bar done"></div>
+          <div class="p-bar done"></div>
+          <div class="p-bar done"></div>
+          <div class="p-bar active"></div>
+        </div>
+
+        <div class="badges-row">
+          <div class="cr-pill">
+            <span style="display:inline-flex;width:30px;height:30px;border-radius:50%;background:#ff5a1f;align-items:center;justify-content:center;color:#111;font-size:18px;">🐇</span>
+            <span>CodeRabbit</span>
+          </div>
+          <div class="rt-pill">⚡ Real time</div>
+        </div>
+
+        <div id="code-win" class="code-win">
+          <div class="code-bar">
+            <div class="dots">
+              <div class="dot" style="background:#ef4444"></div>
+              <div class="dot" style="background:#f59e0b"></div>
+              <div class="dot" style="background:#22c55e"></div>
+            </div>
+            <span>user.js</span>
+          </div>
+          <div class="code-lines">
+            <div class="c-line"><span><span class="c-num">1</span><span class="c-kw">async function</span> getUser(req, res) {</span></div>
+            <div class="c-line"><span><span class="c-num">2</span>  <span class="c-kw">const</span> id = req.query.id;</span></div>
+            <div class="c-line"><span><span class="c-num">3</span>  <span class="c-kw">const</span> cache = userCache.get(id);</span></div>
+            <div id="line-bug" class="c-line line-bug">
+              <span><span class="c-num">4</span>  if (cache.active) return res.json(cache);</span>
+              <span id="bug-pill" class="bug-pill">🐞 Bug</span>
+            </div>
+            <div class="c-line"><span><span class="c-num">5</span>  <span class="c-kw">const</span> sql = <span class="c-str">`SELECT * FROM users`</span></span></div>
+            <div id="line-rev" class="c-line line-review">
+              <span><span class="c-num">6</span>    + <span class="c-str">` WHERE id = '${id}'`</span>;</span>
+              <span id="rev-pill" class="rev-pill">Reviewing...</span>
+            </div>
+            <div class="c-line"><span><span class="c-num">7</span>  <span class="c-kw">return</span> res.json(<span class="c-kw">await</span> db.query(sql));</span></div>
+            <div class="c-line"><span><span class="c-num">8</span>}</span></div>
+          </div>
+        </div>
+
+        <div id="review-card" class="review-card">
+          <div class="rc-top">
+            <div class="rc-title">01 Review <span class="rc-sub">every PR automatically</span></div>
+            <div class="before-pill">Before commit</div>
+          </div>
+          <div class="bot-row">
+            <span style="display:inline-flex;width:36px;height:36px;border-radius:10px;background:#ff5a1f;align-items:center;justify-content:center;">🐇</span>
+            <span>coderabbitai</span>
+            <span class="bot-tag">bot</span>
+            <span style="color:#64748b;font-weight:500;">commented just now</span>
+          </div>
+          <div class="rc-bottom">
+            <div class="stack-btn">
+              <span style="width:20px;height:20px;border-radius:50%;background:#ff5a1f;display:inline-block;"></span>
+              <span>Review Change Stack →</span>
+            </div>
+            <div class="major-note">⚠ Potential issue · Major</div>
+          </div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo(
+            "#code-win",
+            { y: 30, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+            0
+          );
+          tl.fromTo(
+            "#bug-pill",
+            { scale: 0.5, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" },
+            1.85
+          );
+          tl.fromTo(
+            "#rev-pill",
+            { opacity: 0.35 },
+            { opacity: 1, duration: 0.45, yoyo: true, repeat: 5 },
+            2.3
+          );
+          tl.fromTo(
+            "#review-card",
+            { y: 36, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+            1.1
+          );
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene8-coderabbit-review"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
